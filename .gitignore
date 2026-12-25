@@ -1,0 +1,47 @@
+# ============================================================
+# 驿站（Strata 本地套件）仓库忽略规则
+# 运行日志 / 本地备份 / 运行时状态 / 缓存 / 密钥 不入库
+# ============================================================
+
+# ---- 本地备份目录（更新快照、历史备份，非当前运行源码）----
+_backup-*/
+update-backup-*/
+
+# ---- 散落的备份文件（版本历史交给 git）----
+*.bak
+*.bak-*
+*.stale-*
+
+# ---- Python 缓存 ----
+__pycache__/
+*.py[cod]
+
+# ---- 运行日志（router / tray / arbiter / supervisor 等）----
+*.log
+
+# ---- 运行时状态、PID、心跳、本地缓存 ----
+*.pid
+tray-heartbeat.txt
+tray-pid.txt
+supervisor-pid.txt
+selected-model.json
+status-cache.json
+update-state.json
+update-check.json
+update-last-run.json
+update-last-run.json.stale-*
+review_payload.json
+
+# ---- 密钥 / 环境变量 / 证书（绝不提交）----
+.env
+.env.*
+*.k[e]y
+*.pem
+*.p12
+*.pfx
+*credential*
+
+# ---- 系统杂项 ----
+Thumbs.db
+desktop.ini
+.DS_Store
